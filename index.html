@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Rings LUXI - Khởi đầu cho mãi mãi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #fdfcf9;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* ===== MENU ===== */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eee;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            color: #c6a24d;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #f4ecd7, #e7c97a);
+            text-align: center;
+            padding: 100px 20px;
+            color: #5a4a2f;
+        }
+
+        header h1 {
+            font-size: 50px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 22px;
+            font-style: italic;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 70px 20px;
+        }
+
+        h2 {
+            color: #c6a24d;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        }
+
+        /* ===== COLLECTION ===== */
+        .collection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .ring {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+.ring img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+        .ring h3 {
+            color: #5a4a2f;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #c6a24d;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* ===== CONTACT ===== */
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        form button {
+            background-color: #c6a24d;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #b08c3a;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-item strong {
+            color: #c6a24d;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+    background: linear-gradient(135deg, #f4ecd7, #e7c97a);
+    color: #5a4a2f;
+    padding: 55px 20px 25px;
+    margin-top: 80px;
+}
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #8a6a2f;
+            margin-bottom: 8px;
+        }
+
+        .footer-title {
+            color: #8a6a2f;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            line-height: 1.7;
+           color: #5a4a2f;
+            margin: 6px 0;
+        }
+
+        .footer-text span {
+            color: #d4af6a;
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            text-align: center;
+           border-top: 1px solid rgba(0,0,0,0.15);
+            margin-top: 35px;
+            padding-top: 18px;
+            font-size: 14px;
+            color: #5a4a2f;
+        }
+/* ===== LUXURY BANNER ===== */
+.banner {
+    position: relative;
+    height: 100vh;
+    background-image: url('https://img5.thuthuatphanmem.vn/uploads/2021/12/29/hinh-anh-nhan-cuoi-dep-nhat_030502430.jpg');
+    background-size: cover;
+    background-position: center right;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.6) 0%,
+        rgba(0,0,0,0.35) 40%,
+        rgba(0,0,0,0.15) 65%,
+        rgba(0,0,0,0) 100%
+    );
+}
+
+.banner-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    max-width: 520px;
+    color: #f5e6c8;
+    z-index: 2;
+}
+
+.banner-content h1 {
+    font-size: 56px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    color: #f9e8b5;
+}
+
+.banner-content p {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #f3eddc;
+}
+    0% { transform: translateX(0); }
+    33% { transform: translateX(0); }
+    38% { transform: translateX(-100%); }
+    66% { transform: translateX(-100%); }
+    71% { transform: translateX(-200%); }
+    100% { transform: translateX(-200%); }
+}
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#gioithieu">Giới thiệu</a></li>
+        <li><a href="#bosuutap">Bộ sưu tập</a></li>
+        <li><a href="#lienhe">Liên hệ</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+</nav>
+<header class="banner">
+    <div class="banner-content">
+        <h1>RINGS LUXI</h1>
+        <p>Khởi đầu cho mãi mãi</p>
+    </div>
+</header>
+<section id="gioithieu">
+    <h2>Giới thiệu về Rings LUXI</h2>
+    <div class="box">
+        <p>
+            Rings LUXI là thương hiệu nhẫn cưới cao cấp,
+            được thành lập với sứ mệnh tôn vinh vẻ đẹp của tình yêu
+            và lưu giữ những khoảnh khắc thiêng liêng nhất
+            trong hành trình hôn nhân của mỗi cặp đôi.
+            Chúng tôi tin rằng một chiếc nhẫn cưới không chỉ đơn thuần
+            là món trang sức, mà còn là biểu tượng của sự gắn kết,
+            cam kết và đồng hành trọn đời.
+        </p>
+
+        <p>
+            Lấy cảm hứng từ vẻ đẹp vĩnh cửu của tình yêu,
+            Rings LUXI không ngừng sáng tạo và hoàn thiện
+            từng thiết kế để mang đến những sản phẩm
+            vừa tinh tế về thẩm mỹ, vừa bền vững theo thời gian.
+            Mỗi chiếc nhẫn đều được chế tác thủ công tỉ mỉ
+            bởi đội ngũ nghệ nhân giàu kinh nghiệm,
+            đảm bảo từng chi tiết đều đạt đến độ hoàn hảo cao nhất.
+        </p>
+
+        <p>
+            Chất liệu sử dụng tại Rings LUXI bao gồm vàng 18K,
+            bạch kim cao cấp cùng kim cương tự nhiên được tuyển chọn kỹ lưỡng.
+            Sự kết hợp hài hòa giữa chất liệu quý giá và thiết kế hiện đại
+            giúp nhẫn cưới Rings LUXI phù hợp với nhiều phong cách khác nhau,
+            từ cổ điển, thanh lịch đến trẻ trung và cá tính.
+        </p>
+
+        <p>
+            Không chỉ chú trọng đến chất lượng sản phẩm,
+            Rings LUXI còn đặt trải nghiệm khách hàng lên hàng đầu.
+            Chúng tôi cung cấp dịch vụ tư vấn tận tâm,
+            thiết kế nhẫn theo yêu cầu cá nhân hóa,
+            giúp mỗi cặp nhẫn cưới trở thành một câu chuyện tình yêu riêng biệt,
+            mang đậm dấu ấn và cảm xúc của người sở hữu.
+        </p>
+    </div>
+</section>
+
+<section id="bosuutap">
+    <h2>Bộ sưu tập nhẫn cưới</h2>
+
+    <div class="collection">
+
+        <div class="ring">
+            <img src="https://img5.thuthuatphanmem.vn/uploads/2021/12/29/hinh-anh-nhan-cuoi-sang-trong-dep-nhat_030504028.jpg">
+            <h3>LUXI Classic</h3>
+            <p>Thanh lịch – Truyền thống – Vĩnh cửu</p>
+            <p class="price">12.000.000 VNĐ / cặp</p>
+        </div>
+
+        <div class="ring">
+            <img src="https://img5.thuthuatphanmem.vn/uploads/2021/12/29/anh-nhan-cuoi_030500586.jpg">
+            <h3>LUXI Diamond</h3>
+            <p>Kim cương tự nhiên – Biểu tượng vĩnh cửu</p>
+            <p class="price">25.000.000 VNĐ / cặp</p>
+        </div>
+
+        <div class="ring">
+            <img src="https://img5.thuthuatphanmem.vn/uploads/2021/12/29/hinh-anh-nhan-cuoi-sang-trong-tuyet-dep_030504294.jpg">
+            <h3>LUXI Modern</h3>
+            <p>Hiện đại – Cá tính – Dấu ấn riêng</p>
+            <p class="price">18.000.000 VNĐ / cặp</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="lienhe">
+    <h2>Liên hệ & Đặt hàng</h2>
+    <div class="box">
+        <form>
+            <input type="text" placeholder="Họ và tên" required>
+            <input type="tel" placeholder="Số điện thoại" required>
+            <textarea rows="4" placeholder="Nội dung tư vấn / đặt hàng"></textarea>
+            <button type="submit">Gửi yêu cầu</button>
+        </form>
+    </div>
+</section>
+
+<section id="faq">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="box">
+        <div class="faq-item">
+            <strong>Nhẫn cưới có bảo hành không?</strong>
+            <p>Có, bảo hành và làm mới trọn đời.</p>
+        </div>
+        <div class="faq-item">
+            <strong>Có nhận thiết kế riêng không?</strong>
+            <p>Có, thiết kế theo yêu cầu và câu chuyện tình yêu.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+
+        <div>
+            <div class="footer-brand">RINGS LUXI</div>
+            <p class="footer-text"><em>Khởi đầu cho mãi mãi</em></p>
+            <p class="footer-text">
+                Thương hiệu nhẫn cưới cao cấp,
+                tôn vinh giá trị tình yêu vĩnh cửu.
+            </p>
+        </div>
+
+        <div>
+            <div class="footer-title">Liên hệ</div>
+            <p class="footer-text"><span>📍</span> 123 Nguyễn Văn A, Q.1, TP.HCM</p>
+            <p class="footer-text"><span>📞</span> 0901 234 567</p>
+            <p class="footer-text"><span>📧</span> contact@ringsluxi.vn</p>
+        </div>
+
+        <div>
+            <div class="footer-title">Giờ làm việc</div>
+            <p class="footer-text">Thứ 2 – Thứ 6: 9:00 – 20:00</p>
+            <p class="footer-text">Thứ 7 – CN: 9:00 – 18:00</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 <strong>RINGS LUXI</strong> | Nhẫn cưới & Trang sức cao cấp
+    </div>
+</footer>
+
+</body>
+</html>
